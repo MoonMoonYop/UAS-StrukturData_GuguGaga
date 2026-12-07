@@ -410,6 +410,79 @@ void menuManifest() {
 
 // Data 5
 
+// 5. GRAPH TRAVERSAL BFS DAN DFS
+
+void BFS(int awal) {
+    bool dikunjungi[V] = {false};
+    queue<int> q;
+
+    dikunjungi[awal] = true;
+    q.push(awal);
+
+    cout << "\nUrutan BFS: ";
+
+    while (!q.empty()) {
+        int sekarang = q.front();
+        q.pop();
+
+        cout << sekarang << " ";
+
+        for (int i = 0; i < V; i++) {
+            if (graph[sekarang][i] != 0 &&
+                !dikunjungi[i]) {
+
+                dikunjungi[i] = true;
+                q.push(i);
+            }
+        }
+    }
+
+    cout << endl;
+}
+
+void DFS(int awal) {
+    bool dikunjungi[V] = {false};
+    stack<int> s;
+
+    s.push(awal);
+
+    cout << "\nUrutan DFS: ";
+
+    while (!s.empty()) {
+        int sekarang = s.top();
+        s.pop();
+
+        if (!dikunjungi[sekarang]) {
+            dikunjungi[sekarang] = true;
+            cout << sekarang << " ";
+
+            for (int i = V - 1; i >= 0; i--) {
+                if (graph[sekarang][i] != 0 &&
+                    !dikunjungi[i]) {
+                    s.push(i);
+                }
+            }
+        }
+    }
+
+    cout << endl;
+}
+
+void menuTraversal() {
+    int awal;
+
+    cout << "\nMasukkan Titik Awal (0-9): ";
+    cin >> awal;
+
+    if (awal < 0 || awal >= V) {
+        cout << "Titik tidak valid!\n";
+        return;
+    }
+
+    BFS(awal);
+    DFS(awal);
+}
+
 // 6. SHORTEST PATH DIJKSTRA
 
 void dijkstra(int awal, int tujuan) {
