@@ -646,3 +646,75 @@ void minimumSpanningTree() {
 }
 
 // Main Data
+int main() {
+
+    for (int i = 0; i < JUMLAH; i++) {
+        hashPaket[paket[i].id] = i;
+    }
+
+    int pilihan;
+
+    do {
+        cout << "\n";
+        cout << "========================================\n";
+        cout << "       FASTTRACK LOGISTICS SYSTEM       \n";
+        cout << "========================================\n";
+        cout << "1. Urutkan Daftar Paket \n";
+        cout << "2. Pencarian Paket Berdasarkan ID \n";
+        cout << "3. Pencarian Nama / Kategori / Biaya\n";
+        cout << "4. Manifest & Riwayat Transaksi\n";
+        cout << "5. Penelusuran Jaringan Cabang \n";
+        cout << "6. Hitung Rute Terpendek \n";
+        cout << "7. Perencanaan Jalur Distribusi \n";
+        cout << "0. Keluar\n";
+        cout << "========================================\n";
+        cout << "Pilih Menu: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                sortingPaket();
+                break;
+
+            case 2:
+                pencarianID();
+                break;
+
+            case 3:
+                menuSearching();
+                break;
+
+            case 4:
+                menuManifest();
+                break;
+
+            case 5:
+                menuTraversal();
+                break;
+
+            case 6:
+                menuShortestPath();
+                break;
+
+            case 7:
+                minimumSpanningTree();
+                break;
+
+            case 0:
+                cout << "Terima kasih telah menggunakan FastTrack Logistics.\n";
+                break;
+
+            default:
+                cout << "Pilihan tidak valid!\n";
+        }
+
+    } while (pilihan != 0);
+
+    while (riwayat != nullptr) {
+        Transaksi* hapus = riwayat;
+        riwayat = riwayat->next;
+        delete hapus;
+    }
+
+    return 0;
+}
