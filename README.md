@@ -1,15 +1,22 @@
 # UAS-StrukturData_GuguGaga
 
-Nama kelompok        : GuguGaga
+### Nama kelompok
 
-Nama anggota dan NIM :
+GuguGaga
 
-Admaja Janias Nadhif Lahagu - 251401090
-
-Muhammad Sandi - 251401144
+### Nama anggota dan NIM :
 
 Rafly Anthony Chaniago - 251401018
 
-Deskripsi program  :
+Oswinov Hutabarat - 251401078
 
-Link menuju video presentasi YouTube. :
+Admaja Janias Nadhif Lahagu - 251401090
+
+Salim Ar-Rayyan Thirza - 251401117
+
+Muhammad Sandi - 251401144
+
+
+### Deskripsi program  :
+
+### Link menuju video presentasi YouTube. :
