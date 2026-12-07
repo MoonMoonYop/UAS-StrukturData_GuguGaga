@@ -162,3 +162,243 @@ void pencarianID() {
         cout << "Paket tidak ditemukan!\n";
     }
 }
+
+// Data 3 
+
+// 4. MANIFEST DAN RIWAYAT TRANSAKSI
+
+void tambahManifest() {
+    int id;
+
+    cout << "\nMasukkan ID Paket: ";
+    cin >> id;
+
+    if (hashPaket.find(id) == hashPaket.end()) {
+        cout << "ID Paket tidak ditemukan!\n";
+        return;
+    }
+
+    if (find(manifest.begin(), manifest.end(), id)
+        != manifest.end()) {
+        cout << "Paket sudah ada dalam manifest!\n";
+        return;
+    }
+
+    manifest.push_back(id);
+
+    cout << "Paket berhasil ditambahkan ke manifest.\n";
+}
+
+void hapusManifest() {
+    int id;
+
+    cout << "\nMasukkan ID Paket yang ingin dihapus: ";
+    cin >> id;
+
+    auto it = find(manifest.begin(), manifest.end(), id);
+
+    if (it != manifest.end()) {
+        manifest.erase(it);
+        cout << "Paket berhasil dihapus dari manifest.\n";
+    }
+    else {
+        cout << "Paket tidak ditemukan dalam manifest!\n";
+    }
+}
+
+void tampilManifest() {
+    cout << "\n========== MANIFEST ==========\n";
+
+    if (manifest.empty()) {
+        cout << "Manifest masih kosong.\n";
+        return;
+    }
+
+    int total = 0;
+
+    for (int id : manifest) {
+        int index = hashPaket[id];
+
+        tampilPaket(paket[index]);
+        total += paket[index].biaya;
+    }
+
+    cout << "Total Biaya: Rp " << total << endl;
+}
+
+void prosesPengiriman() {
+    if (manifest.empty()) {
+        cout << "Manifest masih kosong!\n";
+        return;
+    }
+
+    Transaksi* baru = new Transaksi;
+
+    baru->id = nomorTransaksi++;
+    baru->totalBiaya = 0;
+    baru->daftarPaket = manifest;
+
+    for (int id : manifest) {
+        baru->totalBiaya += paket[hashPaket[id]].biaya;
+    }
+
+    baru->next = riwayat;
+    riwayat = baru;
+
+    hashTransaksi[baru->id] = baru;
+
+    cout << "\nPengiriman berhasil diproses!\n";
+    cout << "ID Transaksi: " << baru->id << endl;
+    cout << "Jumlah Paket: " << baru->daftarPaket.size() << endl;
+    cout << "Total Biaya: Rp " << baru->totalBiaya << endl;
+
+    manifest.clear();
+}
+
+void detailTransaksi() {
+    int id;
+
+    cout << "\nMasukkan ID Transaksi: ";
+    cin >> id;
+
+    if (hashTransaksi.find(id) == hashTransaksi.end()) {
+        cout << "Transaksi tidak ditemukan!\n";
+        return;
+    }
+
+    Transaksi* t = hashTransaksi[id];
+
+    cout << "\n========== DETAIL TRANSAKSI ==========\n";
+    cout << "ID Transaksi: " << t->id << endl;
+
+    cout << "\nDaftar Paket:\n";
+
+    for (int idPaket : t->daftarPaket) {
+        tampilPaket(paket[hashPaket[idPaket]]);
+    }
+
+    cout << "Total Biaya: Rp " << t->totalBiaya << endl;
+}
+
+void menuManifest() {
+    int pilihan;
+
+    do {
+        cout << "\n=== MANIFEST & RIWAYAT ===\n";
+        cout << "1. Tambah Paket\n";
+        cout << "2. Hapus Paket\n";
+        cout << "3. Lihat Manifest\n";
+        cout << "4. Proses Pengiriman\n";
+        cout << "5. Detail Riwayat Transaksi\n";
+        cout << "0. Kembali\n";
+        cout << "Pilih: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                tambahManifest();
+                break;
+            case 2:
+                hapusManifest();
+                break;
+            case 3:
+                tampilManifest();
+                break;
+            case 4:
+                prosesPengiriman();
+                break;
+            case 5:
+                detailTransaksi();
+                break;
+            case 0:
+                break;
+            default:
+                cout << "Pilihan tidak valid!\n";
+        }
+
+    } while (pilihan != 0);
+}
+
+// Data 4
+
+// Data 5
+
+// Data 6
+
+// 7. MINIMUM SPANNING TREE KRUSKAL
+
+struct Edge {
+    int asal;
+    int tujuan;
+    int bobot;
+};
+
+int parent[V];
+
+int findParent(int x) {
+    if (parent[x] != x)
+        parent[x] = findParent(parent[x]);
+
+    return parent[x];
+}
+
+void gabung(int a, int b) {
+    int rootA = findParent(a);
+    int rootB = findParent(b);
+
+    parent[rootA] = rootB;
+}
+
+void minimumSpanningTree() {
+    vector<Edge> edges;
+
+    for (int i = 0; i < V; i++) {
+        for (int j = i + 1; j < V; j++) {
+            if (graph[i][j] != 0) {
+                edges.push_back({i, j, graph[i][j]});
+            }
+        }
+    }
+
+    sort(edges.begin(), edges.end(),
+         [](Edge a, Edge b) {
+             return a.bobot < b.bobot;
+         });
+
+    for (int i = 0; i < V; i++) {
+        parent[i] = i;
+    }
+
+    int totalJarak = 0;
+    int jumlahEdge = 0;
+
+    cout << "\n========== MINIMUM SPANNING TREE ==========\n";
+
+    cout << left << setw(12) << "Koneksi"
+         << "Jarak (km)\n";
+
+    for (Edge e : edges) {
+        if (findParent(e.asal) != findParent(e.tujuan)) {
+
+            gabung(e.asal, e.tujuan);
+
+            cout << e.asal << " - " << e.tujuan
+                 << setw(7) << ""
+                 << e.bobot << endl;
+
+            totalJarak += e.bobot;
+            jumlahEdge++;
+        }
+
+        if (jumlahEdge == V - 1)
+            break;
+    }
+
+    cout << "\nTotal Jarak Minimum: "
+         << totalJarak << " km";
+
+    cout << "\nTotal Biaya Operasional: Rp "
+         << totalJarak * 4000 << endl;
+}
+
+// Main Data
