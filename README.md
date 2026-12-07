@@ -5,8 +5,9 @@
 GuguGaga
 
 ### Nama anggota dan NIM :
-
-Rafly Anthony Chaniago - 251401018
+| No | Nama | NIM |
+|:--:|:--|--|
+|1. | Rafly Anthony Chaniago | 251401018 |
 
 Oswinov Hutabarat - 251401078
 
