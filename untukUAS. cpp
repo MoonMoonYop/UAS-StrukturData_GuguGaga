@@ -410,7 +410,91 @@ void menuManifest() {
 
 // Data 5
 
-// Data 6
+// 6. SHORTEST PATH DIJKSTRA
+
+void dijkstra(int awal, int tujuan) {
+    int jarak[V];
+    int sebelumnya[V];
+
+    bool dikunjungi[V] = {false};
+
+    for (int i = 0; i < V; i++) {
+        jarak[i] = INT_MAX;
+        sebelumnya[i] = -1;
+    }
+
+    jarak[awal] = 0;
+
+    for (int i = 0; i < V; i++) {
+        int u = -1;
+
+        for (int j = 0; j < V; j++) {
+            if (!dikunjungi[j] &&
+                (u == -1 || jarak[j] < jarak[u])) {
+                u = j;
+            }
+        }
+
+        if (u == -1 || jarak[u] == INT_MAX)
+            break;
+
+        dikunjungi[u] = true;
+
+        for (int v = 0; v < V; v++) {
+            if (graph[u][v] != 0 &&
+                !dikunjungi[v] &&
+                jarak[u] + graph[u][v] < jarak[v]) {
+
+                jarak[v] = jarak[u] + graph[u][v];
+                sebelumnya[v] = u;
+            }
+        }
+    }
+
+    if (jarak[tujuan] == INT_MAX) {
+        cout << "Rute tidak ditemukan!\n";
+        return;
+    }
+
+    vector<int> rute;
+
+    for (int v = tujuan; v != -1; v = sebelumnya[v]) {
+        rute.push_back(v);
+    }
+
+    reverse(rute.begin(), rute.end());
+
+    cout << "\nRute Terpendek: ";
+
+    for (int kota : rute) {
+        cout << kota;
+
+        if (kota != tujuan)
+            cout << " -> ";
+    }
+
+    cout << "\nTotal Jarak: " << jarak[tujuan] << " km";
+
+    int biaya = jarak[tujuan] * 4000;
+
+    cout << "\nOngkos Kirim: Rp "
+         << biaya << endl;
+}
+
+void menuShortestPath() {
+    int tujuan;
+
+    cout << "\nGudang Pusat: Titik 0\n";
+    cout << "Masukkan Kota Tujuan (1-9): ";
+    cin >> tujuan;
+
+    if (tujuan < 1 || tujuan >= V) {
+        cout << "Tujuan tidak valid!\n";
+        return;
+    }
+
+    dijkstra(0, tujuan);
+}
 
 // 7. MINIMUM SPANNING TREE KRUSKAL
 
