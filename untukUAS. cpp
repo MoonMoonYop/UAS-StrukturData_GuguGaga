@@ -163,7 +163,94 @@ void pencarianID() {
     }
 }
 
-// Data 3 
+// 3. SEARCHING
+
+void pencarianLinear() {
+    string kata;
+    bool ditemukan = false;
+
+    cin.ignore();
+
+    cout << "\nMasukkan Nama Barang / Kategori: ";
+    getline(cin, kata);
+
+    cout << "\nHasil Pencarian:\n";
+
+    for (int i = 0; i < JUMLAH; i++) {
+        if (paket[i].nama.find(kata) != string::npos ||
+            paket[i].kategori.find(kata) != string::npos) {
+
+            tampilPaket(paket[i]);
+            ditemukan = true;
+        }
+    }
+
+    if (!ditemukan) {
+        cout << "Data tidak ditemukan!\n";
+    }
+}
+
+void pencarianBiaya() {
+    int minimum, maksimum;
+
+    cout << "\nMasukkan Biaya Minimum: ";
+    cin >> minimum;
+
+    cout << "Masukkan Biaya Maksimum: ";
+    cin >> maksimum;
+
+    if (minimum > maksimum) {
+        cout << "Rentang biaya tidak valid!\n";
+        return;
+    }
+
+    vector<Paket> data(paket, paket + JUMLAH);
+
+    sort(data.begin(), data.end(),
+         [](Paket a, Paket b) {
+             return a.biaya < b.biaya;
+         });
+
+    auto awal = lower_bound(
+        data.begin(), data.end(), minimum,
+        [](Paket a, int nilai) {
+            return a.biaya < nilai;
+        });
+
+    auto akhir = upper_bound(
+        data.begin(), data.end(), maksimum,
+        [](int nilai, Paket a) {
+            return nilai < a.biaya;
+        });
+
+    cout << "\nHasil Pencarian Biaya:\n";
+
+    if (awal == akhir) {
+        cout << "Tidak ada paket dalam rentang biaya tersebut.\n";
+        return;
+    }
+
+    for (auto it = awal; it != akhir; it++) {
+        tampilPaket(*it);
+    }
+}
+
+void menuSearching() {
+    int pilihan;
+
+    cout << "\n=== PENCARIAN PAKET ===\n";
+    cout << "1. Linear Search (Nama / Kategori)\n";
+    cout << "2. Binary Search (Rentang Biaya)\n";
+    cout << "Pilih: ";
+    cin >> pilihan;
+
+    if (pilihan == 1)
+        pencarianLinear();
+    else if (pilihan == 2)
+        pencarianBiaya();
+    else
+        cout << "Pilihan tidak valid!\n";
+}
 
 // 4. MANIFEST DAN RIWAYAT TRANSAKSI
 
