@@ -15,6 +15,6 @@ GuguGaga
 
 
 ### Deskripsi program  :
-<a href="null"> Program ada di sini </a>
+<a href="null"> Deskripsi Program </a>
 ### Link menuju video presentasi YouTube. :
-<a href="null"> Videonya </a>
+<a href="https://youtu.be/wnMbgBUPeCc"> Video Youtube </a>
