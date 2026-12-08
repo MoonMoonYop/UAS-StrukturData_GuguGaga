@@ -1,6 +1,6 @@
 # UAS-StrukturData_GuguGaga
 
-!(UAS-Struktur-Data.img)
+![UAS Struktur Data](UAS%20Struktur%20Data.png)
 
 ### Nama kelompok
 
